@@ -143,32 +143,26 @@ public class FXMLDocumentController implements Initializable {
             tf.setText("");
         }
     }
-    
+
     @FXML
     private void equals(){
-    try{
-              b = Double.parseDouble(tf.getText());
-              
-              switch(operator){
-              case 1 : result = a + b ; tf.setText(""+result);  break;
-              case 2 : result = a - b ; tf.setText(""+result);  break;
-              case 3 : result = a * b ; tf.setText(""+result);  break;
-              case 4 : try{
-                        result = a/b ;
-                        tf.setText(""+result);
-                        
-                      }catch(Exception e){
-                          tf.setText("Error");
-                      }
+        try{
+            b = Double.parseDouble(tf.getText());
+
+            try {
+
+                result = CalculatorLogic.calcular(a, b, operator);
+                tf.setText("" + result);
+            } catch (ArithmeticException e) {
+                tf.setText("Error");
             }
-             tf2.setText(prevStr+"="+result);
-             
-                
-          
-          }catch(NumberFormatException e){
-              System.out.println("Select values First");
-          }
-}
+
+            tf2.setText(prevStr+"="+result);
+
+        }catch(NumberFormatException e){
+            System.out.println("Select values First");
+        }
+    }
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         // TODO
